@@ -1,0 +1,25 @@
+# En-têtes de sécurité appliqués à toutes les pages.
+# Le site est entièrement statique : aucun appel réseau depuis la page (connect-src 'none'),
+# aucune image ni police venue d'ailleurs, aucun script ni style écrit dans le HTML.
+/*
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests; require-trusted-types-for 'script'; trusted-types 'none'
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin
+  Strict-Transport-Security: max-age=31536000
+
+# Les polices ne changent jamais sous le même nom : cache d'un an.
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Les peintures changent rarement : le navigateur les garde un jour sans les redemander.
+/tableaux/*
+  Cache-Control: public, max-age=86400
+
+# Le fichier de la 3D porte une empreinte dans son nom (scene-XXXX.js) : s'il change,
+# son nom change. Le navigateur peut donc le garder un an sans redemander.
+/js/scene-*
+  Cache-Control: public, max-age=31536000, immutable
