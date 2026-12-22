@@ -1,0 +1,99 @@
+# Vérifications lancées à chaque push, à chaque pull request et chaque lundi.
+# Si une seule échoue, rien n'est mis en ligne.
+#
+# Chaque action est figée sur un commit précis (la suite de 40 caractères), et non sur
+# une étiquette comme "v7" : une étiquette peut être déplacée vers un autre code, pas un
+# commit. Dependabot propose la mise à jour quand une nouvelle version sort.
+name: Vérifications
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    # Le lundi à 5 h (UTC), même sans push : une faille découverte entre-temps dans une
+    # dépendance est signalée dans la semaine.
+    - cron: '0 5 * * 1'
+
+# Le jeton donné aux jobs ne peut que lire le dépôt.
+permissions:
+  contents: read
+
+jobs:
+  secrets:
+    name: Aucun secret dans les commits
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Tout l'historique, pas seulement le dernier commit.
+          fetch-depth: 0
+          persist-credentials: false
+      # Gitleaks relit chaque commit du dépôt, à chaque fois. Sa version est figée et
+      # l'archive téléchargée est comparée à son empreinte SHA-256 : une archive modifiée
+      # ne serait pas lancée. Dependabot ne suit pas ce numéro, il se relève à la main.
+      - name: Gitleaks sur tout l'historique
+        env:
+          VERSION: 8.30.1
+          EMPREINTE: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+        run: |
+          curl --silent --show-error --fail --location --output "$RUNNER_TEMP/gitleaks.tar.gz" \
+            "https://github.com/gitleaks/gitleaks/releases/download/v${VERSION}/gitleaks_${VERSION}_linux_x64.tar.gz"
+          echo "${EMPREINTE}  $RUNNER_TEMP/gitleaks.tar.gz" | sha256sum --check
+          tar --extract --gzip --file "$RUNNER_TEMP/gitleaks.tar.gz" --directory "$RUNNER_TEMP" gitleaks
+          # --redact : si un secret est trouvé, sa valeur n'est pas recopiée dans le journal.
+          "$RUNNER_TEMP/gitleaks" git --redact --no-banner .
+
+  tests:
+    name: Tests et audits
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      # npm ci installe exactement les versions du fichier package-lock.json.
+      - run: npm ci
+      - name: Dépendances sans vulnérabilité connue
+        run: npm audit --audit-level=high
+      - name: Navigateur pour les tests
+        run: npx playwright install --with-deps chromium
+      # "npm test" vérifie d'abord les calculs de la visite (Node seul), puis assemble le
+      # JavaScript (esbuild) et lance les tests Playwright sur le serveur local.
+      - name: Tests (calculs, accessibilité, sécurité, rendu)
+        run: npm test
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: rapport-playwright
+          path: playwright-report/
+          retention-days: 7
+
+  deploiement:
+    name: Mise en ligne
+    # Uniquement après un push sur main, et seulement si les deux jobs précédents ont réussi.
+    needs: [secrets, tests]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    # Deux mises en ligne ne se chevauchent jamais : la seconde attend la fin de la première.
+    concurrency: mise-en-ligne
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # "npm run deploy" assemble le JavaScript (esbuild) puis lance "wrangler deploy".
+      # Wrangler est celui du package-lock.json, le même que pour les tests : aucune
+      # action tierce ne voit le jeton Cloudflare.
+      - name: Assemblage et mise en ligne
+        run: npm run deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
