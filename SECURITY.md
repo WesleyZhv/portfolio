@@ -79,17 +79,19 @@ venue d'un autre dépôt ne le reçoit pas.
 ## Limites connues
 
 - Les tests tournent contre le serveur local de Cloudflare (`wrangler dev`). Il se comporte
-  comme la production pour les fichiers et les en-têtes, mais ce n'est pas elle : la liste
-  ci-dessous est à refaire une fois le site en ligne.
+  comme la production pour les fichiers et les en-têtes, mais ce n'est pas elle : les contrôles
+  de la liste ci-dessous ont été refaits sur le site en ligne.
 - Trusted Types dépend du navigateur. Là où il n'est pas pris en charge, il reste la CSP.
 - Les outils de développement (Playwright, wrangler, esbuild) ne sont jamais servis aux
   visiteurs, mais ils tournent dans GitHub Actions. D'où `npm ci`, qui installe exactement les
   versions du fichier `package-lock.json`, et `npm audit`.
 
-## Reste à vérifier une fois en ligne
+## Vérifié sur le site en ligne
 
-- [ ] Les en-têtes sont présents sur l'adresse publique, page 404 comprise (`curl -I`)
-- [ ] `/admin`, `/.env` et `/.git/config` répondent 404 en ligne
-- [ ] Le signalement privé des failles est activé sur le dépôt (sinon le lien de `security.txt` ne mène nulle part)
-- [ ] La détection de secrets de GitHub et le blocage à l'envoi sont activés sur le dépôt
-- [ ] Le jeton Cloudflare n'a que le droit de modifier ce site, rien d'autre
+Contrôles refaits le 22 décembre 2026 sur <https://portfolio.wesleyzhv.workers.dev> :
+
+- [x] Les en-têtes sont présents sur l'adresse publique, page 404 comprise (`curl -I`)
+- [x] `/admin`, `/.env` et `/.git/config` répondent 404 en ligne
+- [x] Le signalement privé des failles est activé sur le dépôt : le lien de `security.txt` mène au formulaire de signalement
+- [x] La détection de secrets de GitHub et le blocage à l'envoi sont activés sur le dépôt
+- [x] Le jeton Cloudflare est limité aux droits du modèle « Edit Cloudflare Workers », sur ce seul compte, qui n'héberge que ce site. Il expire le 22 décembre 2027
