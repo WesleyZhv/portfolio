@@ -1,0 +1,499 @@
+/* Feuille de style du site.
+   Une seule police (Archivo) et une salle sombre : avec la 3D, chaque texte apparaît à côté
+   de son tableau, éclairé par un projecteur. Sans JavaScript ou sans 3D, les étapes se
+   suivent l'une sous l'autre, chacune avec la photo de sa peinture. */
+
+@font-face {
+  font-family: "Archivo";
+  src: url("/fonts/archivo.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+
+:root {
+  /* Le noir de la salle, le blanc cassé du texte, un gris chaud pour les légendes des
+     peintures, et l'or des cadres pour la sélection. */
+  --fond: #0b0c0f;
+  --clair: #f3eee3;
+  --sourdine: #c4bdaf;
+  --sombre: #1b1a17;
+  --or: #c9a227;
+  --marge: clamp(1.25rem, 4.5vw, 4.5rem);
+  /* La taille des titres d'étape. */
+  --titre: clamp(2.3rem, min(1rem + 4.4vw, 12vh), 5.8rem);
+  /* Les marges réelles : sur un téléphone à encoche tenu couché, la page va jusqu'aux bords
+     de l'écran (viewport-fit=cover) et le texte s'écarte de l'encoche. */
+  --gauche: max(var(--marge), env(safe-area-inset-left, 0px));
+  --droite: max(var(--marge), env(safe-area-inset-right, 0px));
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  /* La salle est sombre : le navigateur dessine une barre de défilement sombre elle aussi. */
+  color-scheme: dark;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--clair);
+  font: 400 1.0625rem/1.5 "Archivo", "Helvetica Neue", Arial, sans-serif;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 0.09em;
+  text-underline-offset: 0.2em;
+  /* Au doigt : pas de délai avant le clic, et un voile discret sur le lien touché. */
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgb(201 162 39 / 0.3);
+}
+
+a:hover {
+  text-decoration-thickness: 0.18em;
+}
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Les noms propres (marqués translate="no" pour la traduction automatique) ne se coupent
+   pas en fin de ligne : pas de « Beau- » d'un côté et « Rivage » de l'autre. */
+span[translate="no"] {
+  white-space: nowrap;
+}
+
+::selection {
+  background: var(--or);
+  color: var(--sombre);
+}
+
+/* Lien « Aller au contenu » : visible seulement quand on arrive dessus au clavier. */
+.lien-evitement {
+  position: fixed;
+  left: var(--gauche);
+  top: 0.75rem;
+  z-index: 30;
+  padding: 0.6rem 1rem;
+  background: var(--clair);
+  color: var(--sombre);
+  font-weight: 600;
+  transform: translateY(-300%);
+}
+
+.lien-evitement:focus {
+  transform: none;
+}
+
+/* ------------------------------------------------------------------- étapes */
+
+/* Une « salle » est une étape du parcours : l'accueil, les quatre tableaux et la suite. */
+.salle {
+  position: relative;
+  z-index: 1;
+}
+
+/* À plat : le texte d'un côté, l'image du tableau de l'autre (quand la 3D a pu la faire). */
+.salle__place {
+  display: flex;
+  align-items: center;
+  min-height: 62vh;
+  padding: clamp(2.5rem, 9vh, 6rem) var(--droite) clamp(2.5rem, 9vh, 6rem) var(--gauche);
+}
+
+.salle--accueil .salle__place {
+  min-height: 86vh;
+  min-height: 86svh;
+}
+
+.salle__texte {
+  position: relative;
+  width: min(34rem, 100%);
+}
+
+/* À l'accueil, le bloc prend la largeur du prénom : la 3D sait ainsi jusqu'où va le texte
+   et place le tableau juste après. */
+.salle--accueil .salle__texte {
+  width: fit-content;
+  max-width: 100%;
+}
+
+.salle--accueil p:not(.chapeau),
+.salle--accueil figcaption {
+  max-width: 35rem;
+}
+
+.salle__image {
+  display: none;
+}
+
+/* Le prénom : il ouvre la page, en très grand. */
+h1 {
+  margin: 0 0 0.12em;
+  font-size: clamp(3.2rem, min(14.5vw, 34vh), 15rem);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+h2 {
+  margin: 0 0 0.18em;
+  font-size: var(--titre);
+  font-weight: 800;
+  font-stretch: 108%;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+/* Un titre long, à côté du tableau : sa taille se règle sur la largeur de la colonne de
+   texte (37 % de l'écran, 34 rem au plus) pour qu'il tienne sur une ligne, au lieu de
+   laisser son dernier mot seul sur la seconde. */
+.titre-long {
+  font-size: clamp(2.3rem, min(4.9vw, 12vh), 4.5rem);
+}
+
+/* « pretty » évite un mot seul sur la dernière ligne, là où le navigateur sait le faire. */
+p,
+ul {
+  margin: 0 0 0.75em;
+  font-size: clamp(1rem, min(0.94rem + 0.4vw, 2.9vh), 1.3rem);
+  font-weight: 450;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+p:last-child,
+ul:last-child {
+  margin-bottom: 0;
+}
+
+.chapeau {
+  margin-bottom: 0.35em;
+  font-size: clamp(1.35rem, min(1rem + 1.5vw, 4.6vh), 2.3rem);
+  font-weight: 700;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.periode {
+  margin-bottom: 0.9em;
+  font-weight: 650;
+}
+
+.liens {
+  padding: 0;
+  list-style: none;
+  font-weight: 650;
+}
+
+.liens li + li {
+  margin-top: 0.3em;
+}
+
+/* À l'accueil, la phrase qui dit quoi faire : sur sa propre ligne, un peu plus grasse.
+   Les lignes du paragraphe sont équilibrées, pour ne pas la couper au premier mot. */
+.invitation {
+  text-wrap: balance;
+}
+
+.geste {
+  display: block;
+  margin-top: 0.55em;
+  font-weight: 650;
+}
+
+/* ------------------------------------------------------------ les peintures */
+
+/* Chaque étape a sa peinture : la photo, et dessous sa légende (peintre, titre, date,
+   musée), comme sur le cartel d'une galerie. */
+.oeuvre {
+  margin: 1.3rem 0 0;
+}
+
+.oeuvre img {
+  display: block;
+  width: min(100%, 21rem);
+  height: auto;
+  margin-bottom: 0.7rem;
+}
+
+.oeuvre figcaption {
+  color: var(--sourdine);
+  font-size: clamp(0.8125rem, min(0.78rem + 0.2vw, 2.3vh), 0.95rem);
+  font-weight: 450;
+  line-height: 1.4;
+}
+
+/* Le titre d'une peinture : un peu plus gras, sans italique (la police n'en a pas). */
+cite {
+  font-style: normal;
+  font-weight: 650;
+}
+
+/* Quand la 3D montre le tableau (sur le manège ou en image fixe), la photo n'a plus à
+   s'afficher. Elle reste dans la page pour les lecteurs d'écran, avec sa description. */
+.visite .oeuvre img,
+html.images .oeuvre img {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* --------------------------------------------- les images fixes (page à plat) */
+
+/* Quand la 3D a pu les dessiner, chaque étape montre son tableau à droite du texte. */
+html.images .salle__place {
+  width: 50%;
+}
+
+html.images h1 {
+  font-size: clamp(3.2rem, min(11.2vw, 34vh), 15rem);
+}
+
+html.images .salle__image {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: block;
+  width: 50%;
+  height: 100%;
+}
+
+/* --------------------------------------------------- la visite (avec la 3D) */
+
+.scene {
+  position: fixed;
+  inset: 0 auto auto 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  /* Sur téléphone, la hauteur « lvh » ne change pas quand la barre du navigateur se
+     replie : le canvas garde sa taille, il n'y a pas de saut pendant le défilement. */
+  height: 100vh;
+  height: 100lvh;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* La salle arrive en fondu sur le noir de la page. */
+.visite.scene-prete .scene {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 0.6s ease;
+}
+
+/* Un voile sombre sous le texte, du côté où il s'écrit : quoi qu'il y ait derrière dans la
+   salle, le texte reste lisible. */
+.visite main::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(90deg, rgb(7 8 10 / 0.78) 0%, rgb(7 8 10 / 0.5) 32%, rgb(7 8 10 / 0) 60%);
+  pointer-events: none;
+}
+
+/* Chaque étape occupe une hauteur de défilement : le temps de regarder le tableau, puis de
+   laisser tourner le manège jusqu'au suivant. Son texte, lui, ne défile pas : il est posé
+   sur l'écran, et main.js le fait apparaître quand son tableau arrive. */
+.visite .salle {
+  height: 170vh;
+  height: 170svh;
+  pointer-events: none;
+}
+
+.visite .salle--accueil {
+  height: 135vh;
+  height: 135svh;
+}
+
+/* La dernière étape n'a plus rien après elle : une hauteur d'écran suffit. */
+.visite .salle--suite {
+  height: 100vh;
+  height: 100lvh;
+}
+
+.visite .salle__place {
+  position: fixed;
+  inset: 0 auto auto 0;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  min-height: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  pointer-events: none;
+}
+
+.visite .salle__texte {
+  width: min(34rem, 37vw);
+  will-change: transform, opacity;
+  pointer-events: auto;
+  opacity: 0;
+}
+
+.visite .salle--accueil .salle__texte {
+  width: fit-content;
+}
+
+/* Écran étroit ou tenu debout : le tableau en haut, le texte en bas. */
+@media (max-aspect-ratio: 1 / 1), (max-width: 46rem) {
+  .visite main::before {
+    background: linear-gradient(0deg, rgb(7 8 10 / 0.9) 0%, rgb(7 8 10 / 0.72) 40%, rgb(7 8 10 / 0) 62%);
+  }
+
+  .visite .salle__place {
+    align-items: flex-end;
+    padding-bottom: max(1.2rem, env(safe-area-inset-bottom, 0px) + 0.8rem);
+  }
+
+  /* Sur un téléphone, la barre du navigateur laisse peu de hauteur (« svh » est la hauteur
+     visible quand la barre est là). Le prénom et les textes se resserrent un peu avec elle,
+     pour que le tableau garde sa place au-dessus. */
+  h1 {
+    font-size: clamp(2.6rem, min(22vw, 12vh), 11rem);
+    font-size: clamp(2.6rem, min(22vw, 12svh), 11rem);
+  }
+
+  .visite p:not(.chapeau),
+  .visite ul {
+    font-size: clamp(0.9375rem, min(0.94rem + 0.4vw, 2.3vh), 1.3rem);
+    font-size: clamp(0.9375rem, min(0.94rem + 0.4vw, 2.3svh), 1.3rem);
+  }
+
+  .visite .oeuvre {
+    margin-top: 0.9rem;
+  }
+
+  /* Le texte a ici toute la largeur de l'écran : un titre long reprend la taille des autres. */
+  .titre-long {
+    font-size: var(--titre);
+  }
+
+  /* Faute de hauteur, cette phrase suit la précédente au lieu de prendre une ligne. */
+  .visite .geste {
+    display: inline;
+  }
+
+  .visite .salle__texte,
+  .visite .salle--accueil .salle__texte {
+    width: 100%;
+  }
+
+  html.images .salle__place {
+    width: auto;
+    min-height: 0;
+  }
+
+  html.images h1 {
+    font-size: clamp(2.6rem, 22vw, 11rem);
+  }
+
+  html.images .salle__image {
+    position: static;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+}
+
+/* ------------------------------------------------------------- page 404 */
+
+.page {
+  color: var(--clair);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: var(--marge) var(--droite) var(--marge) var(--gauche);
+}
+
+.page h1 {
+  margin-bottom: 0.5em;
+  font-size: clamp(1.9rem, 1.15rem + 2.7vw, 4rem);
+  font-weight: 800;
+  line-height: 1.04;
+  white-space: normal;
+}
+
+.page p {
+  max-width: 34rem;
+}
+
+/* Impression, ou « enregistrer en PDF » : le texte seul, noir sur blanc, sans décor. */
+@media print {
+  body {
+    background: none;
+    color: #000;
+  }
+
+  /* Sur papier, il n'y a ni décor ni page à faire défiler. */
+  .scene,
+  .salle__image,
+  .oeuvre img,
+  .visite main::before,
+  .geste,
+  .lien-evitement {
+    display: none !important;
+  }
+
+  .salle,
+  .visite .salle,
+  html.images .salle {
+    display: block;
+    height: auto;
+    color: #000;
+    break-inside: avoid;
+  }
+
+  .oeuvre figcaption {
+    color: #000;
+  }
+
+  .salle__place,
+  .visite .salle__place,
+  html.images .salle__place {
+    position: static;
+    display: block;
+    width: auto;
+    height: auto;
+    min-height: 0;
+    padding: 1.1rem 0;
+  }
+
+  .salle__texte,
+  .visite .salle__texte,
+  .visite .salle--accueil .salle__texte {
+    width: auto;
+    max-width: 38rem;
+    padding: 0;
+    /* À l'écran, le JavaScript déplace et efface les textes des étapes où l'on n'est pas.
+       Sur papier, on montre tout, à sa place. */
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  h1 {
+    color: #000;
+    font-size: 3.4rem;
+  }
+}
