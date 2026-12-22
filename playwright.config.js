@@ -3,11 +3,18 @@
 // public et applique les en-têtes de public/_headers, comme en ligne.
 import { defineConfig, devices } from '@playwright/test';
 
-// La 3D a besoin de WebGL. Sur une machine sans carte graphique (celle de GitHub Actions),
-// Chrome sait la calculer avec le processeur si on le lui demande : c'est SwiftShader.
+// La 3D a besoin de WebGL. Sur une machine sans carte graphique, Chrome sait la calculer avec
+// le processeur si on le lui demande : c'est SwiftShader. Sur un ordinateur, c'est assez
+// rapide pour les tests. Sur la machine de GitHub Actions, non : le manège y met plus d'une
+// minute à faire son tour et les tests qui l'attendent dépassent leur délai. Là-bas, Chrome
+// est donc lancé sans 3D : la page se met à plat, comme chez un visiteur sans WebGL, et les
+// tests qui ont besoin de la 3D se sautent d'eux-mêmes. Ils se lancent sur un ordinateur.
+const troisD = process.env.CI
+  ? ['--disable-3d-apis']
+  : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'];
 const lancement = {
   launchOptions: {
-    args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'],
+    args: troisD,
     ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {}),
   },
 };

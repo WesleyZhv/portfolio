@@ -8,9 +8,27 @@ export async function sans3d(page) {
   await page.route('**/js/scene-*.js', (route) => route.abort());
 }
 
-// Attend la fin du démarrage de la 3D. Renvoie faux si ce navigateur n'a pas WebGL :
-// le canvas est alors retiré de la page.
+// Le navigateur sait-il faire de la 3D ? C'est la question que la page se pose au démarrage.
+// La réponse ne change pas d'un test à l'autre : on ne la demande qu'une fois.
+let webgl;
+async function aWebGL(page) {
+  webgl ??= await page.evaluate(() => {
+    try {
+      const essai = document.createElement('canvas').getContext('webgl2');
+      essai?.getExtension('WEBGL_lose_context')?.loseContext();
+      return Boolean(essai);
+    } catch {
+      return false;
+    }
+  });
+  return webgl;
+}
+
+// Attend la fin du démarrage de la 3D. Renvoie faux quand il n'y en aura pas : soit ce
+// navigateur n'a pas WebGL (la page reste à plat et garde son canvas caché), soit la 3D n'a
+// pas pu démarrer (la page retire alors le canvas).
 export async function attendre3d(page) {
+  if (!(await aWebGL(page))) return false;
   await page.locator('html.scene-prete, body:not(:has(.scene))').first().waitFor({ state: 'attached', timeout: 60_000 });
   const prete = (await page.locator('html.scene-prete').count()) === 1;
   // En visite, la salle arrive en fondu : on attend qu'elle soit pleinement affichée.

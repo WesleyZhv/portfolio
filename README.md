@@ -234,7 +234,10 @@ npm test             # les calculs, l'assemblage, puis les tests Playwright
   accessibilité (règles WCAG 2.2 A et AA avec axe-core), rendu, sécurité.
 
 À chaque push et chaque lundi, GitHub Actions lance la recherche de secrets dans les commits
-(Gitleaks), `npm audit` et ces tests. Le site n'est mis en ligne que si tout passe.
+(Gitleaks), `npm audit` et ces tests. Le site n'est mis en ligne que si tout passe. La machine
+de GitHub n'a pas de carte graphique : Chrome y est lancé sans WebGL, la page se met à plat et
+les neuf tests qui ont besoin de la 3D sont sautés. Ceux-là se lancent sur un ordinateur, avec
+`npm test`.
 
 Lighthouse 13 donne 100 en accessibilité, 100 en bonnes pratiques et 92 en référencement. Les
 points qui manquent viennent d'un contrôle que la sécurité du site empêche : Lighthouse

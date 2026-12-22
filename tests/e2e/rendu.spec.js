@@ -64,9 +64,9 @@ test('devant un tableau, la peinture est à l’écran dans la place que le text
 
 test('la 3D démarre, ou s’efface proprement si WebGL manque', async ({ page }) => {
   await page.goto('/');
-  // Soit la scène est prête et visible, soit le canvas a été retiré : jamais un canvas vide.
+  // Soit la scène est prête et visible, soit le canvas est retiré ou caché : jamais un canvas vide à l'écran.
   if (await attendre3d(page)) await expect(page.locator('.scene')).toBeVisible();
-  else await expect(page.locator('.scene')).toHaveCount(0);
+  else await expect(page.locator('.scene')).toBeHidden();
 });
 
 test('sur l’image rendue, les textes gardent un contraste d’au moins 4,5', async ({ page }) => {
@@ -93,7 +93,8 @@ test('sur l’image rendue, les textes gardent un contraste d’au moins 4,5', a
 test('sans la 3D, la page est complète : six étapes à plat, chaque peinture en image avec son cartel', async ({ page }) => {
   await sans3d(page);
   await page.goto('/');
-  await expect(page.locator('.scene')).toHaveCount(0);
+  expect(await attendre3d(page)).toBe(false);
+  await expect(page.locator('.scene')).toBeHidden();
   await expect(page.locator('html')).not.toHaveClass(/visite/);
   await expect(page.locator('.salle')).toHaveCount(SALLES.length);
   for (const salle of SALLES) {

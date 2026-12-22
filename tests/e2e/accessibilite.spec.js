@@ -14,7 +14,8 @@ async function violations(page) {
 test('page à plat, sans la 3D : aucune violation WCAG A/AA', async ({ page }) => {
   await sans3d(page);
   await page.goto('/');
-  await expect(page.locator('.scene')).toHaveCount(0);
+  expect(await attendre3d(page)).toBe(false);
+  await expect(page.locator('.scene')).toBeHidden();
   expect(await violations(page)).toEqual([]);
 });
 
@@ -144,7 +145,8 @@ test('« Revenir au début » ramène à l’accueil et y place le focus', async
 test('à plat, « Revenir au début » remonte en haut de la page', async ({ page }) => {
   await sans3d(page);
   await page.goto('/');
-  await expect(page.locator('.scene')).toHaveCount(0);
+  expect(await attendre3d(page)).toBe(false);
+  await expect(page.locator('.scene')).toBeHidden();
   await page.getByRole('link', { name: 'Revenir au début' }).click();
   await expect(page).toHaveURL(/#accueil$/);
   await expect(page.locator('h1')).toBeInViewport();
