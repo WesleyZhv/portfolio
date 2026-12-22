@@ -1,0 +1,21 @@
+# Dépendances et caches locaux
+node_modules/
+.wrangler/
+
+# Secrets : ce site n'en a besoin d'aucun. Ces fichiers sont ignorés par précaution,
+# pour qu'un fichier de ce genre créé un jour par erreur ne parte jamais sur GitHub.
+.dev.vars
+.dev.vars.*
+.env
+.env.*
+
+# Rapports de tests
+playwright-report/
+test-results/
+.lighthouseci/
+
+.DS_Store
+Thumbs.db
+
+# Fichier assemblé par esbuild (npm run build) à partir de src/front/
+public/js/

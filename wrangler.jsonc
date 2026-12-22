@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Le nom donne l'adresse du site : portfolio.<sous-domaine du compte>.workers.dev
+  "name": "portfolio",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  // Sans cette ligne, chaque version mise en ligne garderait sa propre adresse publique :
+  // les anciens textes resteraient lisibles. Seule la version en cours doit l'être.
+  "preview_urls": false,
+  // L'outil de Cloudflare n'envoie pas de statistiques d'usage depuis ce projet.
+  "send_metrics": false,
+  // Site entièrement statique : Cloudflare sert le dossier public tel quel, sans aucun
+  // code côté serveur. Les en-têtes de sécurité sont dans public/_headers.
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "404-page"
+  }
+}

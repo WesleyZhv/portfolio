@@ -1,0 +1,22 @@
+{
+  "name": "portfolio-wesley",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/nettoyer.mjs && esbuild src/front/main.js --bundle --splitting --minify --format=esm --target=es2022 --legal-comments=linked --outdir=public/js --chunk-names=[name]-[hash]",
+    "dev": "npm run build && wrangler dev",
+    "deploy": "npm run build && wrangler deploy",
+    "test:unite": "node --test \"tests/unite/*.test.js\"",
+    "test": "npm run test:unite && npm run build && playwright test"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "esbuild": "^0.28.2",
+    "wrangler": "^4.176.1"
+  },
+  "dependencies": {
+    "lenis": "^1.3.32",
+    "three": "^0.188.0"
+  }
+}
