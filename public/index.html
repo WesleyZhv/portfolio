@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Wesley, informaticien de gestion en formation</title>
+  <meta name="description" content="Wesley, ancien cuisinier, étudie l’informatique de gestion à la HE-Arc et travaille au support informatique d’une PME. Son parcours se raconte en cinq tableaux.">
+  <link rel="canonical" href="https://portfolio.wesleyzhv.workers.dev/">
+  <!-- Ce qui s'affiche quand on colle l'adresse du site dans un message : un titre, une
+       phrase et une image. -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_CH">
+  <meta property="og:url" content="https://portfolio.wesleyzhv.workers.dev/">
+  <meta property="og:title" content="Wesley, informaticien de gestion en formation">
+  <meta property="og:description" content="Wesley, ancien cuisinier, étudie l’informatique de gestion à la HE-Arc et travaille au support informatique d’une PME. Son parcours se raconte en cinq tableaux.">
+  <meta property="og:image" content="https://portfolio.wesleyzhv.workers.dev/apercu-du-lien.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Le prénom Wesley en grandes lettres, à côté de La Joconde dans un cadre doré, dans une salle sombre.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0b0c0f">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/main.js" type="module"></script>
+</head>
+<body>
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+  <!-- La 3D : une salle sombre où des tableaux tournent sur un manège quand on fait
+       défiler la page. C'est un décor. Tout le contenu est dans le HTML ci-dessous, et le
+       site reste complet sans elle. -->
+  <canvas class="scene" aria-hidden="true"></canvas>
+
+  <!-- Chaque "salle" est une étape du parcours, avec sa peinture (oeuvre). Avec la 3D, son
+       texte apparaît à côté du tableau ; sans elle, les étapes se suivent l'une sous
+       l'autre, chacune avec une image fixe de son tableau (salle__image) ou sa photo. -->
+  <main id="contenu">
+    <section id="accueil" class="salle salle--accueil" aria-labelledby="titre-accueil">
+      <div class="salle__place">
+        <div class="salle__texte">
+          <h1 id="titre-accueil" translate="no">Wesley</h1>
+          <p class="chapeau">Informaticien de gestion en formation.</p>
+          <p>J’ai d’abord été cuisinier. Aujourd’hui, j’habite à Bussigny, près de Lausanne. J’étudie à la <span translate="no">HE-Arc</span>, à Neuchâtel, et je travaille au support informatique d’une PME.</p>
+          <p class="invitation">Mon parcours tient en cinq tableaux de maîtres, un par étape. <span class="geste">Faites défiler pour les voir.</span></p>
+          <figure class="oeuvre">
+            <img src="/tableaux/vinci-joconde.webp" width="872" height="1300" alt="La Joconde : une femme aux mains croisées sourit à peine, devant un paysage de montagnes et de rivières." decoding="async" fetchpriority="high">
+            <figcaption><span translate="no">Léonard de Vinci</span>, <cite>La Joconde</cite>, vers 1503–1519. Musée du Louvre, Paris.</figcaption>
+          </figure>
+        </div>
+      </div>
+      <canvas class="salle__image" aria-hidden="true"></canvas>
+    </section>
+
+    <section id="cuisine" class="salle" aria-labelledby="titre-cuisine">
+      <div class="salle__place">
+        <div class="salle__texte">
+          <h2 id="titre-cuisine">En cuisine</h2>
+          <p class="periode">2022–2025</p>
+          <p>J’ai été chef de partie dans plusieurs maisons, dont le <span translate="no">Fairmont Le Manoir Richelieu</span> au Québec, le <span translate="no">Beau-Rivage Palace</span>, le <span translate="no">Lausanne Palace</span> et le <span translate="no">Montreux Palace</span>. J’en ai gardé l’esprit d’équipe.</p>
+          <figure class="oeuvre">
+            <img src="/tableaux/vermeer-laitiere.webp" width="1160" height="1300" alt="La Laitière : dans une cuisine, une servante verse du lait d’une cruche dans un plat ; du pain est posé sur la table." decoding="async" loading="lazy">
+            <figcaption><span translate="no">Johannes Vermeer</span>, <cite>La Laitière</cite>, vers 1660. <span translate="no">Rijksmuseum</span>, Amsterdam.</figcaption>
+          </figure>
+        </div>
+      </div>
+      <canvas class="salle__image" aria-hidden="true"></canvas>
+    </section>
+
+    <section id="ecole" class="salle" aria-labelledby="titre-ecole">
+      <div class="salle__place">
+        <div class="salle__texte">
+          <h2 id="titre-ecole">À l’école</h2>
+          <p class="periode">Depuis 2025</p>
+          <p>J’ai repris les études à distance, avec un diplôme universitaire de développement full stack de l’Université de Strasbourg.</p>
+          <p>Je continue avec le bachelor en informatique de gestion de la <span translate="no">HE-Arc</span>, à Neuchâtel, à temps partiel. J’y étudie la programmation orientée objet, la modélisation des processus métier et l’analyse des systèmes d’information.</p>
+          <figure class="oeuvre">
+            <img src="/tableaux/raphael-ecole-d-athenes.webp" width="1250" height="825" alt="L’École d’Athènes : sous de grandes voûtes, des savants de l’Antiquité discutent, lisent et écrivent ; Platon et Aristote avancent au centre." decoding="async" loading="lazy">
+            <figcaption><span translate="no">Raphaël</span>, <cite>L’École d’Athènes</cite> (détail), 1509–1511. Musées du Vatican.</figcaption>
+          </figure>
+        </div>
+      </div>
+      <canvas class="salle__image" aria-hidden="true"></canvas>
+    </section>
+
+    <section id="bureau" class="salle" aria-labelledby="titre-bureau">
+      <div class="salle__place">
+        <div class="salle__texte">
+          <h2 id="titre-bureau">Au bureau</h2>
+          <p class="periode">Depuis septembre 2026, à 60&nbsp;%</p>
+          <p>Je suis assistant informatique dans une PME de 90&nbsp;collaborateurs. J’assure le support des utilisateurs et je gère leurs demandes et les incidents dans un système de tickets.</p>
+          <p>Je mets aussi en place la gestion électronique des documents de l’entreprise (GED), et j’automatise des processus métier.</p>
+          <figure class="oeuvre">
+            <img src="/tableaux/degas-bureau-de-coton.webp" width="1250" height="986" alt="Un bureau de coton : des négociants en chapeau examinent du coton sur une table ; l’un lit le journal, un autre tient les registres." decoding="async" loading="lazy">
+            <figcaption><span translate="no">Edgar Degas</span>, <cite>Un bureau de coton à La Nouvelle-Orléans</cite>, 1873. Musée des Beaux-Arts, Pau.</figcaption>
+          </figure>
+        </div>
+      </div>
+      <canvas class="salle__image" aria-hidden="true"></canvas>
+    </section>
+
+    <section id="assistant" class="salle" aria-labelledby="titre-assistant">
+      <div class="salle__place">
+        <div class="salle__texte">
+          <h2 id="titre-assistant" class="titre-long">L’assistant IA</h2>
+          <p class="periode">En cours</p>
+          <p>L’IA, c’est ce que j’aime le plus dans l’informatique. Alors j’en crée une&nbsp;: un assistant qui répond aux questions des collègues à partir des documents de l’entreprise.</p>
+          <p>J’ai commencé par demander aux collègues ce dont ils avaient besoin. Depuis, j’améliore le prototype et je vérifie ses réponses avec des questions tests.</p>
+          <figure class="oeuvre">
+            <img src="/tableaux/michel-ange-creation-d-adam.webp" width="920" height="520" alt="La Création d’Adam : deux mains se tendent l’une vers l’autre, les doigts tout près de se toucher." decoding="async" loading="lazy">
+            <figcaption><span translate="no">Michel-Ange</span>, <cite>La Création d’Adam</cite> (détail), vers 1511. Chapelle Sixtine, Vatican.</figcaption>
+          </figure>
+        </div>
+      </div>
+      <canvas class="salle__image" aria-hidden="true"></canvas>
+    </section>
+
+    <section id="suite" class="salle salle--suite" aria-labelledby="titre-suite">
+      <div class="salle__place">
+        <div class="salle__texte">
+          <h2 id="titre-suite">La suite</h2>
+          <p>Le prochain tableau n’est pas encore peint. Après le bachelor, je veux travailler sur des projets d’IA utiles au quotidien d’une entreprise.</p>
+          <p>Merci de votre visite.</p>
+          <ul class="liens">
+            <li><a href="https://github.com/WesleyZhv/portfolio">Le code de ce site</a></li>
+            <li><a href="https://github.com/WesleyZhv">Mon profil <span translate="no">GitHub</span></a></li>
+            <li><a href="#accueil">Revenir au début</a></li>
+          </ul>
+        </div>
+      </div>
+      <canvas class="salle__image" aria-hidden="true"></canvas>
+    </section>
+  </main>
+</body>
+</html>
