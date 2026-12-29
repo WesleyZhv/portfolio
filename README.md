@@ -177,10 +177,14 @@ reflet dans le parquet, des ombres moins fines.
 - À plat : les six sections se suivent l'une sous l'autre, chacune avec une image fixe de son
   tableau, que la 3D dessine une fois (`photographier`, dans `scene.js`).
 
-Le mode à plat sert dans trois cas. Le visiteur a demandé moins d'animations dans les réglages
-de son système (`prefers-reduced-motion`). Ou un texte ne tient pas dans l'écran, par exemple
-sur un téléphone tenu couché ou sur une page agrandie à 400 %. Ou le navigateur n'a pas de 3D.
+Le mode à plat sert dans deux cas. Un texte ne tient pas dans l'écran, par exemple sur un
+téléphone tenu couché ou sur une page agrandie à 400 %. Ou le navigateur n'a pas de 3D.
 `main.js` vérifie que chaque texte tient, et revérifie dès qu'une taille change.
+
+La visite s'affiche aussi quand le système demande moins d'animations
+(`prefers-reduced-motion`). C'est un choix : sous Windows, ce réglage est souvent coupé pour
+gagner en vitesse, et ces visiteurs ne verraient jamais le manège. Il ne tourne que si le
+visiteur fait défiler, et le décor se fige moins de cinq secondes après son dernier geste.
 
 ### Sans 3D, sans JavaScript
 
@@ -207,7 +211,8 @@ cette hauteur, pour que le tableau garde sa place au-dessus.
   dans la page comme une image, avec son texte de remplacement et sa légende.
 - Les mouvements du décor s'arrêtent d'eux-mêmes moins de cinq secondes après le dernier
   geste du visiteur.
-- Mouvement réduit, zoom à 400 % et texte agrandi : voir « Deux modes d'affichage ».
+- Zoom à 400 %, texte agrandi et réglage « réduire les animations » : voir « Deux modes
+  d'affichage ».
 - À l'impression, ou avec « enregistrer en PDF », la page devient un texte noir sur blanc,
   sans décor.
 
@@ -230,13 +235,13 @@ npm test             # les calculs, l'assemblage, puis les tests Playwright
 - 36 tests des calculs : la place de chaque tableau sur le manège, la projection, le cadrage,
   pour quatre tailles d'écran. Ils vérifient par exemple que la peinture tient en entier dans
   la place que le texte laisse libre.
-- 46 tests Playwright, joués sur un écran d'ordinateur et sur un écran de téléphone :
+- 47 tests Playwright, joués sur un écran d'ordinateur et sur un écran de téléphone :
   accessibilité (règles WCAG 2.2 A et AA avec axe-core), rendu, sécurité.
 
 À chaque push et chaque lundi, GitHub Actions lance la recherche de secrets dans les commits
 (Gitleaks), `npm audit` et ces tests. Le site n'est mis en ligne que si tout passe. La machine
 de GitHub n'a pas de carte graphique : Chrome y est lancé sans WebGL, la page se met à plat et
-les neuf tests qui ont besoin de la 3D sont sautés. Ceux-là se lancent sur un ordinateur, avec
+les dix tests qui ont besoin de la 3D sont sautés. Ceux-là se lancent sur un ordinateur, avec
 `npm test`.
 
 Lighthouse 13 donne 100 en accessibilité, 100 en bonnes pratiques et 92 en référencement. Les
