@@ -2,6 +2,10 @@
 
 export const SALLES = ['#accueil', '#cuisine', '#ecole', '#bureau', '#assistant', '#suite'];
 
+// Un téléphone tenu couché : les textes ne tiennent pas à côté des tableaux. La page se met
+// à plat et, quand la 3D a démarré, elle montre une image fixe de chaque tableau.
+export const COUCHE = { width: 844, height: 390 };
+
 // Bloque le fichier de la 3D : la page se comporte comme sur un navigateur sans WebGL.
 // Les tests qui ne portent pas sur la 3D vont plus vite ainsi.
 export async function sans3d(page) {

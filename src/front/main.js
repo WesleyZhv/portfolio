@@ -5,12 +5,15 @@
 // - « visite » : la salle des tableaux occupe l'écran. Le défilement fait tourner le
 //   manège, et le texte de chaque étape apparaît à côté de son tableau ;
 // - « à plat » : les étapes se suivent l'une sous l'autre, chacune avec une image fixe.
-// Le mode à plat sert si le visiteur a demandé moins d'animations, si un texte ne tient
-// pas dans l'écran (téléphone couché, page très agrandie) ou si le navigateur n'a pas de 3D.
+// Le mode à plat sert si un texte ne tient pas dans l'écran (téléphone couché, page très
+// agrandie) ou si le navigateur n'a pas de 3D.
+// La visite s'affiche aussi quand le système demande moins d'animations. Sous Windows, ce
+// réglage est souvent coupé pour gagner en vitesse : ces visiteurs ne verraient jamais le
+// manège. Il ne tourne que si le visiteur fait défiler, et le décor se fige quelques
+// secondes après son dernier geste.
 
 import Lenis from 'lenis';
 
-const mouvementReduit = matchMedia('(prefers-reduced-motion: reduce)');
 // Petit écran ou écran tactile : la 3D passe en version légère (pas de reflet au sol,
 // images moins fines).
 const petitEcran = matchMedia('(max-width: 54rem), (pointer: coarse)').matches;
@@ -53,7 +56,6 @@ const observateur = new ResizeObserver(toutRevoir);
 [document.body, canvas, ...textes].forEach((element) => observateur.observe(element));
 document.fonts.ready.then(toutRevoir);
 window.addEventListener('resize', surChangementDeTaille);
-mouvementReduit.addEventListener('change', toutRevoir);
 
 // Three.js pèse environ 600 Ko : on le charge à part pour ne pas retarder le texte.
 if (troisD) {
@@ -120,14 +122,16 @@ function tientDansLaVisite() {
 }
 
 function choisirLeMode() {
-  const voulu = troisD && !mouvementReduit.matches && tientDansLaVisite();
+  const voulu = troisD && tientDansLaVisite();
   if (voulu === visite) return;
   visite = voulu;
   racine.classList.toggle('visite', visite);
   if (visite) {
     racine.classList.remove('images');
-    // Lenis lisse le défilement à la molette : le manège tourne sans à-coups.
-    lenis = new Lenis({ lerp: 0.1 });
+    // Lenis lisse le défilement à la molette : le manège tourne sans à-coups. De lui-même,
+    // il arrêterait de lisser quand le système demande moins d'animations : on lui demande de
+    // garder le même défilement pour tout le monde (voir en tête de fichier).
+    lenis = new Lenis({ lerp: 0.1, respectReducedMotion: false });
     requestAnimationFrame(boucle);
   } else {
     lenis.destroy();

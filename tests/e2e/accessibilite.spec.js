@@ -2,7 +2,7 @@
 // au clavier.
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { SALLES, allerA, attendre3d, attendreLaSalle, presenceDe, sans3d } from './outils.js';
+import { COUCHE, SALLES, allerA, attendre3d, attendreLaSalle, presenceDe, sans3d } from './outils.js';
 
 const NORMES = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 
@@ -32,9 +32,9 @@ test('pendant la visite en 3D : aucune violation WCAG A/AA, à l’accueil comme
   expect(await violations(page)).toEqual([]);
 });
 
-test('en mouvement réduit, avec les images fixes : aucune violation WCAG A/AA', async ({ browser }) => {
+test('page à plat, avec les images fixes : aucune violation WCAG A/AA', async ({ browser }) => {
   test.setTimeout(240_000);
-  const contexte = await browser.newContext({ reducedMotion: 'reduce' });
+  const contexte = await browser.newContext({ viewport: COUCHE });
   const page = await contexte.newPage();
   await page.goto('/');
   if (await attendre3d(page)) await expect(page.locator('html')).toHaveClass(/images/, { timeout: 60_000 });

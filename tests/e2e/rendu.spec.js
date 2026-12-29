@@ -1,6 +1,6 @@
 // Rendu : la visite en 3D, la page à plat, les tailles d'écran, l'impression.
 import { test, expect } from '@playwright/test';
-import { SALLES, allerA, attendre3d, attendreLaSalle, contraste, couleurEn, sans3d } from './outils.js';
+import { COUCHE, SALLES, allerA, attendre3d, attendreLaSalle, contraste, couleurEn, presenceDe, sans3d } from './outils.js';
 
 const TRANSPARENT = 'rgba(0, 0, 0, 0)';
 // Une couleur CSS "rgb(28, 42, 64)" en trois nombres.
@@ -213,9 +213,25 @@ test('le mode suit la fenêtre et la taille du texte : visite si tout tient, à 
   await expect(racine).toHaveClass(/visite/);
 });
 
-test('mouvement réduit : page à plat, rien ne bouge, une image fixe de chaque tableau', async ({ browser }) => {
+test('le réglage « réduire les animations » du système ne retire pas la visite en 3D', async ({ browser }) => {
   test.setTimeout(240_000);
   const contexte = await browser.newContext({ reducedMotion: 'reduce' });
+  const page = await contexte.newPage();
+  await page.goto('/');
+  test.skip(!(await attendre3d(page)), 'pas de WebGL dans ce navigateur');
+  expect(await page.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches)).toBe(true);
+  await expect(page.locator('html')).toHaveClass(/visite/);
+  // Le manège suit le défilement, comme chez tout le monde.
+  await attendreLaSalle(page, expect, 0);
+  await allerA(page, 2);
+  await attendreLaSalle(page, expect, 2);
+  expect(await presenceDe(page, 0)).toBe(0);
+  await contexte.close();
+});
+
+test('à plat, avec la 3D : rien ne bouge, une image fixe de chaque tableau', async ({ browser }) => {
+  test.setTimeout(240_000);
+  const contexte = await browser.newContext({ viewport: COUCHE });
   const page = await contexte.newPage();
   await page.goto('/');
   const avec3d = await attendre3d(page);
@@ -249,9 +265,9 @@ test('mouvement réduit : page à plat, rien ne bouge, une image fixe de chaque 
   await contexte.close();
 });
 
-test('mouvement réduit : une peinture arrivée en retard finit quand même dans son image fixe', async ({ browser }) => {
+test('à plat, avec la 3D : une peinture arrivée en retard finit quand même dans son image fixe', async ({ browser }) => {
   test.setTimeout(240_000);
-  const contexte = await browser.newContext({ reducedMotion: 'reduce' });
+  const contexte = await browser.newContext({ viewport: COUCHE });
   const page = await contexte.newPage();
   // Sur une connexion lente, une peinture peut arriver bien après le reste. Ici, on retient
   // La Laitière jusqu'à ce que les images fixes soient prises sans elle.
