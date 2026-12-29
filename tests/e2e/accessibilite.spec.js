@@ -58,7 +58,7 @@ test('un seul h1, et les titres ne sautent pas de niveau', async ({ page }) => {
 test('chaque étape est une région nommée par son titre', async ({ page }) => {
   await sans3d(page);
   await page.goto('/');
-  for (const nom of ['Wesley', 'En cuisine', 'À l’école', 'Au bureau', 'L’assistant IA', 'La suite']) {
+  for (const nom of ['Wesley', 'Cuisinier', 'Étudiant', 'Informaticien', 'L’assistant IA', 'La suite']) {
     await expect(page.getByRole('region', { name: nom })).toHaveCount(1);
   }
 });
