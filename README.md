@@ -14,10 +14,10 @@ Le dernier est vide : c'est la suite, qui n'est pas encore peinte.
 
 | Étape | Ce qu'elle raconte | Le tableau |
 |---|---|---|
-| L'accueil | Qui je suis, en quelques phrases | *La Joconde*, Léonard de Vinci |
-| En cuisine | Mon premier métier | *La Laitière*, Johannes Vermeer |
-| À l'école | Ma reprise d'études et le bachelor en informatique de gestion | *L'École d'Athènes*, Raphaël |
-| Au bureau | Mon poste actuel | *Un bureau de coton à La Nouvelle-Orléans*, Edgar Degas |
+| L'accueil | À quoi sert le site, à qui il s'adresse et qui je suis | *La Joconde*, Léonard de Vinci |
+| Cuisinier | Mon premier métier, et ce que j'en garde | *La Laitière*, Johannes Vermeer |
+| Étudiant | Pourquoi j'ai changé de métier, ma reprise d'études et le bachelor en informatique de gestion | *L'École d'Athènes*, Raphaël |
+| Informaticien | Mon poste actuel | *Un bureau de coton à La Nouvelle-Orléans*, Edgar Degas |
 | L'assistant IA | Le projet que je préfère | *La Création d'Adam*, Michel-Ange |
 | La suite | Ce que je veux faire après, avec les liens vers ce code et vers mon profil GitHub | Un cadre vide |
 
